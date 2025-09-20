@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 export default function Page() {
   return (
@@ -24,6 +24,9 @@ export default function Page() {
           <a href="#about" style={{ margin: "0 10px", color: "white", textDecoration: "none" }}>About</a>
           <a href="#team" style={{ margin: "0 10px", color: "white", textDecoration: "none" }}>Team</a>
           <a href="#services" style={{ margin: "0 10px", color: "white", textDecoration: "none" }}>Services</a>
+          <a href="#tasks" style={{ margin: "0 10px", color: "white", textDecoration: "none" }}>Tasks</a>
+          <a href="#pricing" style={{ margin: "0 10px", color: "white", textDecoration: "none" }}>Pricing</a>
+          <a href="#feedback" style={{ margin: "0 10px", color: "white", textDecoration: "none" }}>Feedback</a>
           <a href="#contact" style={{ margin: "0 10px", color: "white", textDecoration: "none" }}>Contact</a>
         </div>
       </nav>
@@ -73,34 +76,13 @@ export default function Page() {
         </p>
       </section>
 
-      {/* Team Members */}
+      {/* Team */}
       <section id="team" style={{ padding: "60px 20px", backgroundColor: "#f9fafb", textAlign: "center" }}>
         <h2 style={{ fontWeight: "bold", fontSize: "28px", color: "#1e3a8a" }}>Our Team</h2>
         <div style={{ display: "flex", justifyContent: "center", gap: "20px", marginTop: "30px", flexWrap: "wrap" }}>
-          {/* Member 1 */}
-          <div style={{ background: "white", padding: "20px", borderRadius: "8px", width: "260px", boxShadow: "0 4px 8px rgba(0,0,0,0.1)" }}>
-            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Ali Khan" style={{ width: "90px", height: "90px", borderRadius: "50%", margin: "0 auto 15px" }} />
-            <h3 style={{ fontWeight: "bold" }}>Ali Khan</h3>
-            <p>💼 Experience: 5 Years</p>
-            <p>💰 Salary: $2000/month</p>
-            <p>⏰ Timing: 9AM - 6PM</p>
-          </div>
-          {/* Member 2 */}
-          <div style={{ background: "white", padding: "20px", borderRadius: "8px", width: "260px", boxShadow: "0 4px 8px rgba(0,0,0,0.1)" }}>
-            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sara Ahmed" style={{ width: "90px", height: "90px", borderRadius: "50%", margin: "0 auto 15px" }} />
-            <h3 style={{ fontWeight: "bold" }}>Sara Ahmed</h3>
-            <p>💼 Experience: 3 Years</p>
-            <p>💰 Salary: $1500/month</p>
-            <p>⏰ Timing: 10AM - 5PM</p>
-          </div>
-          {/* Member 3 */}
-          <div style={{ background: "white", padding: "20px", borderRadius: "8px", width: "260px", boxShadow: "0 4px 8px rgba(0,0,0,0.1)" }}>
-            <img src="https://randomuser.me/api/portraits/men/52.jpg" alt="Usman Malik" style={{ width: "90px", height: "90px", borderRadius: "50%", margin: "0 auto 15px" }} />
-            <h3 style={{ fontWeight: "bold" }}>Usman Malik</h3>
-            <p>💼 Experience: 7 Years</p>
-            <p>💰 Salary: $2500/month</p>
-            <p>⏰ Timing: 8AM - 4PM</p>
-          </div>
+          <TeamMember img="https://randomuser.me/api/portraits/men/32.jpg" name="Ali Khan" exp="5 Years" salary="$2000/month" timing="9AM - 6PM" />
+          <TeamMember img="https://randomuser.me/api/portraits/women/44.jpg" name="Sara Ahmed" exp="3 Years" salary="$1500/month" timing="10AM - 5PM" />
+          <TeamMember img="https://randomuser.me/api/portraits/men/52.jpg" name="Usman Malik" exp="7 Years" salary="$2500/month" timing="8AM - 4PM" />
         </div>
       </section>
 
@@ -108,18 +90,39 @@ export default function Page() {
       <section id="services" style={{ padding: "60px 20px", textAlign: "center" }}>
         <h2 style={{ fontWeight: "bold", fontSize: "28px", color: "#1e3a8a" }}>Our Services</h2>
         <div style={{ display: "flex", justifyContent: "center", gap: "20px", marginTop: "30px", flexWrap: "wrap" }}>
-          <div style={{ background: "white", padding: "20px", borderRadius: "8px", width: "280px", boxShadow: "0 4px 8px rgba(0,0,0,0.1)" }}>
-            <h3 style={{ fontWeight: "bold", marginBottom: "10px" }}>Web Development</h3>
-            <p>Modern websites and apps tailored for your business needs.</p>
-          </div>
-          <div style={{ background: "white", padding: "20px", borderRadius: "8px", width: "280px", boxShadow: "0 4px 8px rgba(0,0,0,0.1)" }}>
-            <h3 style={{ fontWeight: "bold", marginBottom: "10px" }}>Digital Marketing</h3>
-            <p>Boost your brand presence with smart marketing strategies.</p>
-          </div>
-          <div style={{ background: "white", padding: "20px", borderRadius: "8px", width: "280px", boxShadow: "0 4px 8px rgba(0,0,0,0.1)" }}>
-            <h3 style={{ fontWeight: "bold", marginBottom: "10px" }}>Consultancy</h3>
-            <p>Expert advice to grow your startup into a strong business.</p>
-          </div>
+          <ServiceCard title="Web Development" desc="Modern websites and apps tailored for your business needs." />
+          <ServiceCard title="Digital Marketing" desc="Boost your brand presence with smart marketing strategies." />
+          <ServiceCard title="Consultancy" desc="Expert advice to grow your startup into a strong business." />
+        </div>
+      </section>
+
+      {/* Completed Tasks */}
+      <section id="tasks" style={{ padding: "60px 20px", textAlign: "center", backgroundColor: "#f9fafb" }}>
+        <h2 style={{ fontWeight: "bold", fontSize: "28px", color: "#1e3a8a" }}>Completed Tasks</h2>
+        <div style={{ display: "flex", justifyContent: "center", gap: "20px", marginTop: "30px", flexWrap: "wrap" }}>
+          <CounterCard target={500} label="Websites Delivered" />
+          <CounterCard target={300} label="Marketing Campaigns" />
+          <CounterCard target={200} label="Consultancy Projects" />
+        </div>
+      </section>
+
+      {/* Pricing Plans */}
+      <section id="pricing" style={{ padding: "60px 20px", textAlign: "center", backgroundColor: "white" }}>
+        <h2 style={{ fontWeight: "bold", fontSize: "28px", color: "#1e3a8a" }}>Pricing Plans</h2>
+        <div style={{ display: "flex", justifyContent: "center", gap: "20px", marginTop: "30px", flexWrap: "wrap" }}>
+          <PricingCard title="Starter" price="$99" features={["Basic Website", "Email Support", "1 Month Free Hosting"]} />
+          <PricingCard title="Business" price="$199" features={["Advanced Website", "Priority Support", "SEO Optimization"]} />
+          <PricingCard title="Enterprise" price="$399" features={["Custom Website", "24/7 Support", "Dedicated Manager"]} />
+        </div>
+      </section>
+
+      {/* Feedback */}
+      <section id="feedback" style={{ padding: "60px 20px", textAlign: "center" }}>
+        <h2 style={{ fontWeight: "bold", fontSize: "28px", color: "#1e3a8a" }}>Client Feedback</h2>
+        <div style={{ display: "flex", justifyContent: "center", gap: "20px", marginTop: "30px", flexWrap: "wrap" }}>
+          <FeedbackCard feedback="BizPro completely transformed our online presence. Highly recommended!" name="Ahmed R." />
+          <FeedbackCard feedback="Professional team and great results. Our sales doubled in 6 months." name="Fatima K." />
+          <FeedbackCard feedback="They understand startups really well. Great support and ideas!" name="John D." />
         </div>
       </section>
 
@@ -147,6 +150,80 @@ export default function Page() {
         <a href="https://twitter.com" target="_blank" style={{ display: "block", margin: "5px", fontSize: "24px" }}>🐦</a>
         <a href="https://linkedin.com" target="_blank" style={{ display: "block", margin: "5px", fontSize: "24px" }}>💼</a>
       </div>
+    </div>
+  );
+}
+
+/* ---- Small Components ---- */
+
+function TeamMember({ img, name, exp, salary, timing }: { img: string; name: string; exp: string; salary: string; timing: string }) {
+  return (
+    <div style={{ background: "white", padding: "20px", borderRadius: "8px", width: "260px", boxShadow: "0 4px 8px rgba(0,0,0,0.1)" }}>
+      <img src={img} alt={name} style={{ width: "90px", height: "90px", borderRadius: "50%", margin: "0 auto 15px" }} />
+      <h3 style={{ fontWeight: "bold" }}>{name}</h3>
+      <p>💼 Experience: {exp}</p>
+      <p>💰 Salary: {salary}</p>
+      <p>⏰ Timing: {timing}</p>
+    </div>
+  );
+}
+
+function ServiceCard({ title, desc }: { title: string; desc: string }) {
+  return (
+    <div style={{ background: "white", padding: "20px", borderRadius: "8px", width: "280px", boxShadow: "0 4px 8px rgba(0,0,0,0.1)" }}>
+      <h3 style={{ fontWeight: "bold", marginBottom: "10px" }}>{title}</h3>
+      <p>{desc}</p>
+    </div>
+  );
+}
+
+function CounterCard({ target, label }: { target: number; label: string }) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    let start = 0;
+    const step = Math.ceil(target / 100);
+    const interval = setInterval(() => {
+      start += step;
+      if (start >= target) {
+        start = target;
+        clearInterval(interval);
+      }
+      setCount(start);
+    }, 30);
+    return () => clearInterval(interval);
+  }, [target]);
+
+  return (
+    <div style={{ background: "white", padding: "20px", borderRadius: "8px", width: "240px", boxShadow: "0 4px 8px rgba(0,0,0,0.1)" }}>
+      <h3 style={{ fontWeight: "bold" }}>{count}+</h3>
+      <p>{label}</p>
+    </div>
+  );
+}
+
+function PricingCard({ title, price, features }: { title: string; price: string; features: string[] }) {
+  return (
+    <div style={{ background: "#f9fafb", padding: "20px", borderRadius: "8px", width: "260px", boxShadow: "0 4px 8px rgba(0,0,0,0.1)" }}>
+      <h3 style={{ fontWeight: "bold", marginBottom: "10px", color: "#1e3a8a" }}>{title}</h3>
+      <h2 style={{ fontWeight: "bold", fontSize: "24px", margin: "10px 0" }}>{price}</h2>
+      <ul style={{ listStyle: "none", padding: 0, margin: "10px 0" }}>
+        {features.map((f, i) => (
+          <li key={i} style={{ marginBottom: "8px" }}>✔ {f}</li>
+        ))}
+      </ul>
+      <button style={{ background: "#1e3a8a", color: "white", padding: "8px 20px", border: "none", borderRadius: "5px", cursor: "pointer" }}>
+        Choose Plan
+      </button>
+    </div>
+  );
+}
+
+function FeedbackCard({ feedback, name }: { feedback: string; name: string }) {
+  return (
+    <div style={{ background: "white", padding: "20px", borderRadius: "8px", width: "280px", boxShadow: "0 4px 8px rgba(0,0,0,0.1)", fontStyle: "italic" }}>
+      <p>"{feedback}"</p>
+      <h4 style={{ marginTop: "10px", fontWeight: "bold", fontStyle: "normal" }}>- {name}</h4>
     </div>
   );
 }
